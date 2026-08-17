@@ -83,7 +83,7 @@ func (s *Server) handleCreateTask(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusUnprocessableEntity, err.Error())
 		return
 	}
-	if lead := time.Duration(s.cfg.FreezeLeadSec) * time.Minute; lead > 0 && time.Until(deadline) < lead {
+	if lead := time.Duration(s.cfg.FreezeLeadSec) * time.Second; lead > 0 && time.Until(deadline) < lead {
 		writeError(w, http.StatusUnprocessableEntity, "task deadline within freeze window")
 		return
 	}
